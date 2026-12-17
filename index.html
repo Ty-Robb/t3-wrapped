@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Usage Wrapped 2026 · Unofficial T3 Code companion</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f6f5f1;
+        color: #191818;
+        margin: 0;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(20rem, 27rem) minmax(0, 39rem);
+        align-items: center;
+        justify-content: center;
+        gap: clamp(2rem, 6vw, 7rem);
+        padding: 3rem 5vw;
+        min-height: 100svh;
+      }
+      h1 {
+        margin: 0.4em 0 0.3em;
+        font-size: clamp(2.3rem, 4vw, 4rem);
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+      }
+      h2,
+      .kicker {
+        font:
+          600 0.8rem/1.2 ui-monospace,
+          monospace;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 0.65em;
+      }
+      .kicker::before {
+        content: "";
+        width: 2.4rem;
+        height: 1.15rem;
+        background: repeating-linear-gradient(115deg, #6040cd 0 5px, transparent 5px 8px);
+      }
+      p {
+        margin: 0 0 1rem;
+        color: #53514e;
+      }
+      #status {
+        color: #4b33a2;
+        font-weight: 650;
+        font-size: 0.94rem;
+        margin: 0 0 0.35rem;
+      }
+      #stats {
+        font-variant-numeric: tabular-nums;
+        text-wrap: balance;
+      }
+      h2 {
+        margin: 2rem 0 0.75rem;
+      }
+      #styles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      button,
+      .chooser {
+        font: inherit;
+        font-weight: 560;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        padding: 0.66rem 0.9rem;
+        line-height: 1.3;
+        border-radius: 0.7rem;
+        border: 1px solid #bcbab4;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        justify-content: center;
+        min-height: 44px;
+      }
+      button:hover,
+      .chooser:hover {
+        border-color: #191818;
+      }
+      button[aria-pressed="true"] {
+        color: white;
+        background: #1a1919;
+        border-color: #1a1919;
+      }
+      button:focus-visible,
+      .chooser:focus-within {
+        outline: 3px solid #7c56e5;
+        outline-offset: 3px;
+      }
+      button::before {
+        content: "";
+        width: 0.8rem;
+        height: 0.8rem;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 1px #ffffff44;
+      }
+      #save::before {
+        display: none;
+      }
+      #save,
+      .chooser {
+        width: 100%;
+        font-weight: 650;
+        min-height: 3.35rem;
+      }
+      #save {
+        background: #5636c8;
+        color: #fff;
+        border: 0;
+        margin: 1.35rem 0 0.7rem;
+      }
+      #save:hover {
+        background: #4227a3;
+      }
+      #save:disabled {
+        background: #696967;
+        cursor: default;
+      }
+      .chooser {
+        position: relative;
+        overflow: hidden;
+      }
+      input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      small {
+        display: block;
+        margin-top: 1rem;
+        color: #53514e;
+        overflow-wrap: anywhere;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      #preview {
+        width: 100%;
+        max-width: 68vh;
+        justify-self: center;
+        margin: 0;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-shadow:
+          0 1.25rem 3rem #2b241b21,
+          0 2px 4px #2b241b10;
+      }
+      #error:empty {
+        display: none;
+      }
+      #error {
+        color: #ad261d;
+        font-weight: 600;
+      }
+      @media (max-width: 760px) {
+        main {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 1rem;
+          margin: auto;
+          padding: 1.65rem 1.1rem 2rem;
+          max-width: 34rem;
+        }
+        section {
+          display: contents;
+        }
+        #preview {
+          order: 2;
+          max-width: 100%;
+          margin: 0 auto;
+        }
+        footer {
+          display: contents;
+        }
+        footer small {
+          order: 4;
+          margin-top: 0;
+        }
+        #save {
+          order: 3;
+          margin: 0;
+        }
+        .chooser {
+          min-height: 44px;
+        }
+        h2 {
+          margin-top: 0.2rem;
+        }
+        #styles {
+          gap: 0.38rem;
+        }
+        #styles button {
+          font-size: 0.88rem;
+          padding: 0.46rem 0.68rem;
+        }
+        h1 {
+          margin-top: 0.25em;
+        }
+        #stats {
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <header>
+          <div class="kicker">Unofficial · T3 Code · 2026</div>
+          <h1>Usage Wrapped</h1>
+          <div aria-live="polite">
+            <p id="status"></p>
+            <p id="stats"></p>
+          </div>
+          <p id="error" role="alert"></p>
+          <noscript>Open this file in a browser with JavaScript enabled.</noscript>
+        </header>
+        <div>
+          <h2 id="style-label">Choose a style</h2>
+          <div id="styles" role="group" aria-labelledby="style-label"></div>
+        </div>
+        <footer>
+          <button type="button" id="save" disabled>Download PNG</button>
+          <label class="chooser"
+            >Choose local usage files<input
+              multiple
+              type="file"
+              accept=".json,application/json"
+              id="file"
+          /></label>
+          <small
+            >Choose one file per machine with the same dates and time zone. Find
+            <code>usage-summary-cache-v1.json</code> in your T3 Code userdata folder. Files stay on
+            this device. Check the dates before sharing.</small
+          >
+        </footer>
+      </section>
+      <figure id="preview"></figure>
+    </main>
+    <script src="usage.js"></script>
+    <script src="templates.js"></script>
+    <script id="report" type="application/json">
+      null
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>

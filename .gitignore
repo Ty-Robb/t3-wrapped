@@ -1,0 +1,14 @@
+.DS_Store
+.qa/
+.audit/
+out/
+node_modules/
+*.json
+*.sqlite*
+*.zip
+*.png
+*.jpg
+!previews/*.jpg
+Wrapped-*/
+Sample-Wrapped-*/
+*personal*.html
